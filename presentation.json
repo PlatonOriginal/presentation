@@ -1,11 +1,11 @@
 {
-    "version": 4,
+    "version": 5,
     "title": "Портфель решений для Битрикс24",
     "workspaceId": "ws_a9c2a34f9881",
     "sessionId": "ses_dc4441694ffeZivTSzFBCSBAtG",
     "entry": "index.html",
     "slideCount": 19,
-    "lastSuccessfulUpdate": "2026-12-09T19:35:20.000Z",
+    "lastSuccessfulUpdate": "2026-12-10T07:40:10.000Z",
     "aspectRatio": "16:9",
     "slides": [
         {
@@ -85,7 +85,7 @@
         },
         {
             "id": "s15-geodesy",
-            "title": "Геодезия, кадастр и 3D-сканирование",
+            "title": "Решение для геодезии, кадастра, сканирования и 3D",
             "order": 16
         },
         {
