@@ -1,0 +1,170 @@
+{
+    "version": 4,
+    "title": "Портфель решений для Битрикс24",
+    "workspaceId": "ws_a9c2a34f9881",
+    "sessionId": "ses_dc4441694ffeZivTSzFBCSBAtG",
+    "entry": "index.html",
+    "slideCount": 19,
+    "lastSuccessfulUpdate": "2026-12-09T19:35:20.000Z",
+    "aspectRatio": "16:9",
+    "slides": [
+        {
+            "id": "s01-cover",
+            "title": "Тринадцать приложений в Маркете Битрикс24",
+            "order": 1
+        },
+        {
+            "id": "s02-thesis",
+            "title": "Проецируем опыт заказчиков на готовые решения",
+            "order": 2
+        },
+        {
+            "id": "s03-audience",
+            "title": "Кому это нужно",
+            "order": 3
+        },
+        {
+            "id": "s04-progress",
+            "title": "Что мы выпустили за год",
+            "order": 4
+        },
+        {
+            "id": "s04b-plans",
+            "title": "Планы на 2027 год",
+            "order": 5
+        },
+        {
+            "id": "s05-holding",
+            "title": "Холдинговая структура",
+            "order": 6
+        },
+        {
+            "id": "s06-payments",
+            "title": "Календарь платежей",
+            "order": 7
+        },
+        {
+            "id": "s07-single-window",
+            "title": "Единое окно",
+            "order": 8
+        },
+        {
+            "id": "s08-delegation",
+            "title": "Делегирование",
+            "order": 9
+        },
+        {
+            "id": "s09-vacations",
+            "title": "Календарь отпусков (отсутствий)",
+            "order": 10
+        },
+        {
+            "id": "s10-competitors",
+            "title": "Анализ конкурентов",
+            "order": 11
+        },
+        {
+            "id": "s11-legal",
+            "title": "Юридический отдел",
+            "order": 12
+        },
+        {
+            "id": "s12-procurement",
+            "title": "Закупки",
+            "order": 13
+        },
+        {
+            "id": "s13-aho",
+            "title": "Сервис-деск для АХО",
+            "order": 14
+        },
+        {
+            "id": "s14-tech",
+            "title": "Обслуживание техники",
+            "order": 15
+        },
+        {
+            "id": "s15-geodesy",
+            "title": "Геодезия, кадастр и 3D-сканирование",
+            "order": 16
+        },
+        {
+            "id": "s17-autoservice",
+            "title": "Автосервис",
+            "order": 17
+        },
+        {
+            "id": "s18-sawmill",
+            "title": "Лесопилка",
+            "order": 18
+        },
+        {
+            "id": "s19-close",
+            "title": "Платформа даёт механизмы, мы — сценарии",
+            "order": 19
+        }
+    ],
+    "assets": [
+        "assets/image/aho-1.png",
+        "assets/image/aho-2.png",
+        "assets/image/aho-3.png",
+        "assets/image/aho-4.png",
+        "assets/image/autoservice-1.png",
+        "assets/image/autoservice-2.png",
+        "assets/image/autoservice-3.png",
+        "assets/image/autoservice-4.png",
+        "assets/image/competitors-1.png",
+        "assets/image/competitors-2.png",
+        "assets/image/competitors-3.png",
+        "assets/image/competitors-4.png",
+        "assets/image/delegation-1.png",
+        "assets/image/delegation-2.png",
+        "assets/image/delegation-3.png",
+        "assets/image/delegation-4.png",
+        "assets/image/geodesy-1.png",
+        "assets/image/geodesy-2.png",
+        "assets/image/geodesy-3.png",
+        "assets/image/geodesy-4.png",
+        "assets/image/geodesy-crm-1.png",
+        "assets/image/geodesy-crm-2.png",
+        "assets/image/geodesy-crm-3.png",
+        "assets/image/geodesy-crm-4.png",
+        "assets/image/holding-1.png",
+        "assets/image/holding-2.png",
+        "assets/image/holding-3.png",
+        "assets/image/holding-4.png",
+        "assets/image/legal-1.png",
+        "assets/image/legal-2.png",
+        "assets/image/legal-3.png",
+        "assets/image/legal-4.png",
+        "assets/image/payments-1.png",
+        "assets/image/payments-2.png",
+        "assets/image/payments-3.png",
+        "assets/image/payments-4.png",
+        "assets/image/procurement-1.jpg",
+        "assets/image/procurement-2.jpg",
+        "assets/image/procurement-3.jpg",
+        "assets/image/procurement-4.jpg",
+        "assets/image/sawmill-1.png",
+        "assets/image/sawmill-2.png",
+        "assets/image/sawmill-3.png",
+        "assets/image/sawmill-4.png",
+        "assets/image/single-window-1.png",
+        "assets/image/single-window-2.png",
+        "assets/image/single-window-3.png",
+        "assets/image/single-window-4.png",
+        "assets/image/tech-1.png",
+        "assets/image/tech-2.png",
+        "assets/image/tech-3.png",
+        "assets/image/tech-4.png",
+        "assets/image/vacations-01.jpg",
+        "assets/image/vacations-02.jpg",
+        "assets/image/vacations-03.jpg",
+        "assets/image/vacations-04.jpg",
+        "assets/image/vacations-05.jpg",
+        "assets/image/vacations-06.jpg",
+        "assets/image/vacations-07.jpg",
+        "assets/image/vacations-08.jpg",
+        "assets/image/vacations-09.jpg"
+    ]
+}

@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Портфель решений для Битрикс24</title>
+<style>
+  :root{
+    --black:#000000;
+    --ink:#333333;
+    --muted:#6E6E6E;
+    --line:#E3E3E3;
+    --panel:#F6F6F6;
+    --pink:#E50071;
+    --pink-l:#FBE5F0;
+    --gray:#D9D9D9;
+    --blue-l:#DDEBFA;
+    --bg:#FFFFFF;
+    --sans:Arial,"Helvetica Neue",Helvetica,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{margin:0;background:#E9E9E9;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden;}
+  .viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;}
+  .stage{
+    width:1280px;height:720px;flex:none;position:relative;transform-origin:center center;
+    background:var(--bg);overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.16);
+  }
+  .slide{position:absolute;inset:0;padding:44px 64px 54px;opacity:0;pointer-events:none;transition:opacity .35s ease;display:flex;flex-direction:column;}
+  .slide.active{opacity:1;pointer-events:auto;}
+  .r{opacity:0;transform:translateY(10px);}
+  .slide.active .r{animation:rise .55s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s);}
+  @keyframes rise{to{opacity:1;transform:translateY(0);}}
+
+  h1,h2,h3,p,ul{margin:0;}
+  .kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);font-weight:bold;}
+  .h1{font-size:50px;line-height:1.08;letter-spacing:-.01em;font-weight:bold;color:var(--black);}
+  .h2{font-size:32px;line-height:1.12;font-weight:bold;color:var(--black);}
+  .lead{font-size:15.5px;line-height:1.5;color:var(--muted);max-width:840px;}
+
+  .topline{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9A9A9A;padding-bottom:9px;border-bottom:1px solid var(--line);}
+  .topline b{color:var(--ink);font-weight:bold;}
+
+  /* cover */
+  .cover{justify-content:center;}
+  .cover-bar{position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--pink);}
+  .cover .h1{margin:18px 0 20px;max-width:980px;}
+  .cover .lead{font-size:17px;color:var(--ink);}
+  .cover-chips{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap;}
+  .chip{border:1px solid var(--line);border-radius:3px;padding:8px 14px;font-size:12.5px;color:var(--ink);background:#fff;}
+  .chip b{color:var(--pink);}
+  .cover-foot{position:absolute;left:64px;right:64px;bottom:30px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#9A9A9A;border-top:1px solid var(--line);padding-top:10px;}
+  .cover-mark{position:absolute;right:64px;top:42px;width:100px;height:4px;background:var(--pink);}
+
+  /* thesis */
+  .thesis{justify-content:center;}
+  .thesis .big{font-size:44px;line-height:1.14;font-weight:bold;letter-spacing:-.01em;max-width:1040px;color:var(--black);}
+  .thesis .big span{color:#9A9A9A;}
+  .thesis .lead{margin-top:20px;font-size:16.5px;}
+  .quote{margin-top:28px;padding:14px 18px;background:var(--pink-l);border-left:4px solid var(--pink);font-size:14.5px;line-height:1.5;color:var(--ink);max-width:840px;}
+  .quote small{display:block;margin-top:6px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A9A9A;}
+
+  /* audience */
+  .aud{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px;flex:1;}
+  .aud-col{display:flex;flex-direction:column;gap:6px;}
+  .aud-h{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9A9A9A;padding-bottom:6px;border-bottom:1px solid var(--line);}
+  .aud-item{background:var(--panel);border-left:3px solid var(--pink);padding:9px 11px;font-size:12.5px;line-height:1.3;color:var(--ink);border-radius:0 3px 3px 0;}
+  .aud-col.c2 .aud-item{border-left-color:#F26AA6;}
+  .aud-col.c3 .aud-item{border-left-color:#9A9A9A;}
+  .aud-col.c4 .aud-item{border-left-color:var(--black);}
+  .aud-count{margin-top:auto;font-size:10px;color:#B5B5B5;letter-spacing:.1em;}
+
+  /* progress */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px;}
+  .stat{background:var(--panel);border-radius:3px;padding:16px 18px 14px;}
+  .stat .v{font-size:44px;font-weight:bold;line-height:1;color:var(--pink);}
+  .stat:nth-child(2) .v{color:var(--black);}
+  .stat:nth-child(3) .v{color:var(--pink);}
+  .stat .l{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.4;}
+  .timeline{display:flex;margin-top:24px;align-items:flex-start;}
+  .tl-item{flex:1;position:relative;padding-top:16px;}
+  .tl-item::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--gray);}
+  .tl-item::after{content:"";position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--pink);}
+  .tl-item:last-child::before{right:50%;}
+  .upd{margin-top:18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+  .upd .upd-h{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9A9A9A;}
+  .upd .upd-i{font-size:12px;color:var(--ink);background:var(--pink-l);border-radius:3px;padding:4px 9px;}
+  .upd .upd-i b{color:var(--pink);font-weight:bold;}
+  .tl-item .dt{font-size:10.5px;letter-spacing:.06em;color:var(--pink);font-weight:bold;}
+  .tl-item .nm{font-size:12px;line-height:1.35;color:var(--ink);margin-top:5px;padding-right:8px;}
+  .note{margin-top:auto;font-size:11px;color:#9A9A9A;border-top:1px solid var(--line);padding-top:10px;}
+
+  /* app slide with slider */
+  .app-layout{display:flex;gap:26px;flex:1;margin-top:12px;min-height:0;}
+  .app-text{width:326px;flex:none;display:flex;flex-direction:column;}
+  .app-text h2{font-size:28px;line-height:1.12;margin-top:6px;color:var(--black);}
+  .app-text .desc{font-size:13px;line-height:1.5;color:var(--muted);margin-top:10px;}
+  .app-text ul{list-style:none;padding:0;margin-top:12px;display:flex;flex-direction:column;gap:7px;}
+  .app-text li{font-size:12.5px;line-height:1.4;color:var(--ink);padding-left:13px;position:relative;}
+  .app-text li::before{content:"";position:absolute;left:0;top:5px;width:5px;height:5px;border-radius:50%;background:var(--pink);}
+  .who{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);}
+  .who .label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A9A9A;}
+  .who p{font-size:12.5px;line-height:1.4;color:var(--ink);margin-top:5px;}
+
+  .viewer{flex:1;display:flex;flex-direction:column;min-width:0;}
+  .shots{position:relative;flex:1;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:#FAFAFA;}
+  .shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center top;opacity:0;transition:opacity .3s ease;background:#fff;}
+  .shots img.on{opacity:1;}
+  .slide.gallery .shots img{object-position:center center;}
+  .shot-bar{display:flex;align-items:center;gap:10px;margin-top:9px;height:26px;}
+  .sbtn{width:28px;height:26px;border:1px solid var(--gray);border-radius:3px;background:#fff;color:var(--ink);cursor:pointer;font-size:14px;line-height:1;display:grid;place-items:center;font-family:var(--sans);padding:0;}
+  .sbtn:hover{border-color:var(--pink);color:var(--pink);}
+  .scount{font-size:11px;color:var(--muted);letter-spacing:.06em;min-width:44px;text-align:center;}
+  .dots{display:flex;gap:6px;margin-left:6px;}
+  .dots i{width:7px;height:7px;border-radius:50%;background:var(--gray);cursor:pointer;display:block;}
+  .dots i.on{background:var(--pink);}
+  .shint{margin-left:auto;font-size:10.5px;color:#B5B5B5;}
+
+  /* closing */
+  .closing{justify-content:center;}
+  .closing .big{font-size:48px;line-height:1.1;font-weight:bold;letter-spacing:-.01em;max-width:960px;color:var(--black);}
+  .closing .sub{font-size:16px;color:var(--muted);margin-top:20px;max-width:740px;line-height:1.5;}
+  .closing .rule{width:80px;height:4px;background:var(--pink);margin-top:26px;}
+
+  /* chrome */
+  .hud{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:10px 20px;pointer-events:none;font-size:11px;letter-spacing:.1em;color:#8A8A8A;}
+  .hud .nav{display:flex;gap:8px;pointer-events:auto;}
+  .hud button{width:32px;height:32px;border-radius:3px;border:1px solid #D5D5D5;background:#fff;color:var(--ink);cursor:pointer;font-size:14px;display:grid;place-items:center;transition:.15s;font-family:var(--sans);}
+  .hud button:hover{border-color:var(--pink);color:var(--pink);}
+  .hud button:disabled{opacity:.35;cursor:default;}
+  .progress{position:fixed;left:0;top:0;height:3px;background:var(--pink);z-index:20;width:0;transition:width .35s ease;}
+
+  /* app detail overlay */
+  .detail-btn{margin-left:auto;height:26px;padding:0 13px;border:1px solid var(--pink);border-radius:3px;background:#fff;color:var(--pink);font-size:11px;font-weight:bold;letter-spacing:.03em;cursor:pointer;font-family:var(--sans);display:inline-flex;align-items:center;gap:6px;transition:.15s;flex:none;}
+  .detail-btn:hover{background:var(--pink);color:#fff;}
+  .spheres{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;}
+  .spheres span{font-size:10px;letter-spacing:.02em;color:var(--muted);background:var(--panel);border-radius:2px;padding:3px 7px;line-height:1.2;}
+  .detail-modal{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.45);padding:24px;}
+  .detail-modal.open{display:flex;animation:fadein .18s ease;}
+  @keyframes fadein{from{opacity:0}to{opacity:1}}
+  .detail-card{width:1120px;max-width:96vw;max-height:92vh;background:#fff;border-radius:4px;box-shadow:0 24px 80px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden;}
+  .detail-head{display:flex;align-items:flex-start;gap:16px;padding:22px 28px 16px;border-bottom:1px solid var(--line);}
+  .detail-head .dk{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);font-weight:bold;}
+  .detail-head h2{font-size:26px;line-height:1.1;color:var(--black);margin-top:4px;}
+  .detail-head p{font-size:12.5px;color:var(--muted);margin-top:6px;max-width:780px;line-height:1.45;}
+  .detail-close{margin-left:auto;width:34px;height:34px;border:1px solid var(--gray);border-radius:3px;background:#fff;color:var(--ink);cursor:pointer;font-size:18px;line-height:1;display:grid;place-items:center;flex:none;}
+  .detail-close:hover{border-color:var(--pink);color:var(--pink);}
+  .detail-body{padding:20px 28px 26px;overflow:auto;display:grid;grid-template-columns:1.18fr .82fr;gap:28px;}
+  .dcol-h{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A9A9A;padding-bottom:7px;border-bottom:1px solid var(--line);margin-bottom:12px;}
+  .scn{display:flex;flex-direction:column;gap:10px;}
+  .scn-item{background:var(--panel);border-left:3px solid var(--pink);border-radius:0 3px 3px 0;padding:10px 12px;}
+  .scn-item b{display:block;font-size:12.5px;color:var(--black);}
+  .scn-item span{display:block;font-size:12px;line-height:1.42;color:var(--muted);margin-top:3px;}
+  .dsec{margin-bottom:20px;}
+  .dsec:last-child{margin-bottom:0;}
+  .steps{list-style:none;padding:0;margin:0;counter-reset:st;display:flex;flex-direction:column;gap:8px;}
+  .steps li{position:relative;padding-left:26px;font-size:12px;line-height:1.4;color:var(--ink);counter-increment:st;}
+  .steps li::before{content:counter(st);position:absolute;left:0;top:-1px;width:18px;height:18px;border-radius:50%;background:var(--pink-l);color:var(--pink);font-size:10px;font-weight:bold;display:grid;place-items:center;}
+  .roles{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px;}
+  .roles li{font-size:12px;line-height:1.4;color:var(--ink);}
+  .roles li b{color:var(--black);}
+  .req{font-size:11.5px;line-height:1.45;color:var(--muted);background:var(--pink-l);border-radius:3px;padding:9px 11px;}
+
+  /* plans */
+  .plans{justify-content:center;}
+  .plans-grid{display:grid;grid-template-columns:300px 1fr;gap:44px;align-items:center;margin-top:8px;}
+  .plans-figure{text-align:center;}
+  .plans-num{font-size:118px;line-height:.85;font-weight:bold;color:var(--pink);letter-spacing:-.03em;}
+  .plans-lbl{font-size:13px;color:var(--muted);margin-top:10px;max-width:250px;line-height:1.4;text-align:center;margin-left:auto;margin-right:auto;}
+  .plans-right .lead{margin-top:14px;max-width:760px;}
+  .plans-card{margin-top:22px;background:var(--panel);border-left:4px solid var(--pink);padding:16px 18px;border-radius:0 3px 3px 0;}
+  .plans-h{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--pink);font-weight:bold;margin-bottom:6px;}
+  .plans-card p{font-size:13.5px;line-height:1.5;color:var(--ink);}
+
+  /* variant switch */
+  .variants{display:flex;gap:8px;margin-bottom:9px;}
+  .variants button{flex:1;height:30px;border:1px solid var(--gray);background:#fff;color:var(--muted);border-radius:3px;font-size:11.5px;font-family:var(--sans);cursor:pointer;letter-spacing:.02em;transition:.15s;}
+  .variants button.on{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:bold;}
+  .variants button:hover:not(.on){border-color:var(--pink);color:var(--pink);}
+  @media print{
+    @page{size:13.333in 7.5in;margin:0;}
+    html,body{height:auto;overflow:visible;background:#fff;}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .viewport{position:static;display:block;}
+    .stage{width:1280px;height:auto;transform:none !important;box-shadow:none;overflow:visible;}
+    .slide{position:relative;inset:auto;width:1280px;height:720px;opacity:1 !important;pointer-events:auto;transition:none;break-after:page;page-break-after:always;}
+    .slide:last-of-type{break-after:auto;page-break-after:auto;}
+    .r{opacity:1 !important;transform:none !important;animation:none !important;}
+    .hud,.progress{display:none !important;}
+    .detail-card{display:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="viewport">
+  <div class="stage" id="stage">
+
+    <!-- 1 -->
+    <section class="slide cover active" data-slide-id="s01-cover">
+      <div class="cover-bar"></div><div class="cover-mark"></div>
+      <div class="kicker r" style="--d:.05s">Битрикс24 · Маркет</div>
+      <h1 class="h1 r" style="--d:.12s">Тринадцать приложений<br>в Маркете Битрикс24</h1>
+      <p class="lead r" style="--d:.22s">Готовые сценарии и отдельные модули, отраслевые сценарии CRM для служб и отраслей:<br>от согласования договора и заявки на ремонт до производства пиломатериалов.</p>
+      <div class="cover-chips r" style="--d:.3s">
+        <div class="chip"><b>13</b> приложений в Маркете</div>
+        <div class="chip"><b>10</b> опубликовано за 7 недель</div>
+        <div class="chip"><b>300+</b> установок</div>
+      </div>
+      <div class="cover-foot r" style="--d:.4s"><span>Отдел внедрения Битрикс24</span><span>2026</span></div>
+    </section>
+
+    <!-- 2 -->
+    <section class="slide thesis" data-slide-id="s02-thesis">
+      <div class="topline r" style="--d:0s"><span><b>Позиция</b></span><span>01 / 18</span></div>
+      <div style="margin-top:auto"></div>
+      <div class="big r" style="--d:.08s">Мы проецируем опыт<br>взаимодействия с заказчиками<br><span>на готовые решения на базе Битрикс24.</span></div>
+      <p class="lead r" style="--d:.2s">Смарт-процессы, задачи, уведомления, роботы и работа с API – всё это служит тому, чтобы обеспечить наиболее полную и удобную работу людей в приложении.</p>
+      <div class="quote r" style="--d:.32s">Один проект, один кейс, одно решение, понятные роли и человек, которому стало проще работать.<small>принцип портфеля</small></div>
+    </section>
+
+    <!-- 3 audience -->
+    <section class="slide" data-slide-id="s03-audience">
+      <div class="topline r" style="--d:0s"><span><b>Для кого эти решения</b></span><span>02 / 18</span></div>
+      <h2 class="h2 r" style="--d:.06s;margin-top:14px">Тринадцать приложений – четыре аудитории</h2>
+      <div class="aud">
+        <div class="aud-col c1 r" style="--d:.12s">
+        <div class="aud-h">Продажам и финансам</div>
+        <div class="aud-item">Холдинговая структура</div>
+        <div class="aud-item">Календарь платежей</div>
+        <div class="aud-item">Анализ конкурентов</div>
+        <div class="aud-count">03</div>
+        </div>
+        <div class="aud-col c2 r" style="--d:.18s">
+        <div class="aud-h">Всем сотрудникам</div>
+        <div class="aud-item">Делегирование</div>
+        <div class="aud-item">Единое окно</div>
+        <div class="aud-item">Календарь отпусков</div>
+        <div class="aud-count">03</div>
+        </div>
+        <div class="aud-col c3 r" style="--d:.24s">
+          <div class="aud-h">Службам внутри компании</div>
+          <div class="aud-item">Юридический отдел</div>
+          <div class="aud-item">Закупки</div>
+          <div class="aud-item">Сервис-деск для АХО</div>
+          <div class="aud-item">Обслуживание техники</div>
+          <div class="aud-count">04</div>
+        </div>
+        <div class="aud-col c4 r" style="--d:.3s">
+          <div class="aud-h">Отраслям</div>
+          <div class="aud-item">Геодезия</div>
+          <div class="aud-item">Автосервис</div>
+          <div class="aud-item">Лесопилка</div>
+          <div class="aud-count">03</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 progress -->
+    <section class="slide" data-slide-id="s04-progress">
+      <div class="topline r" style="--d:0s"><span><b>Динамика</b></span><span>03 / 18</span></div>
+      <h2 class="h2 r" style="--d:.06s;margin-top:14px">Что мы сделали за год</h2>
+      <div class="stats">
+        <div class="stat r" style="--d:.12s"><div class="v">13</div><div class="l">приложений в портфеле сегодня</div></div>
+        <div class="stat r" style="--d:.18s"><div class="v">6</div><div class="l">месяцев – от первого решения в июне до последней публикации в декабре 2026</div></div>
+        <div class="stat r" style="--d:.24s"><div class="v">300+</div><div class="l">установок из Маркета по всем приложениям</div></div>
+      </div>
+      <div class="timeline r" style="--d:.34s">
+        <div class="tl-item"><div class="dt">Июнь 2026</div><div class="nm">«Юридическая служба».<br>Первое спроектированное решение</div></div>
+        <div class="tl-item"><div class="dt">Октябрь 2026</div><div class="nm">Публикация<br>«Юридического отдела»</div></div>
+        <div class="tl-item"><div class="dt">Октябрь 2026</div><div class="nm">Сервис-деск для АХО<br>Обслуживание техники</div></div>
+        <div class="tl-item"><div class="dt">Ноябрь 2026</div><div class="nm">Закупки</div></div>
+        <div class="tl-item"><div class="dt">Ноябрь 2026</div><div class="nm">Геодезия –<br>одно решение, две версии</div></div>
+        <div class="tl-item"><div class="dt">Ноябрь 2026</div><div class="nm">Лесопилка</div></div>
+        <div class="tl-item"><div class="dt">Декабрь 2026</div><div class="nm">Автосервис</div></div>
+        <div class="tl-item"><div class="dt">Декабрь 2026</div><div class="nm">Календарь отпусков<br>Анализ конкурентов</div></div>
+      </div>
+      <div class="upd r" style="--d:.42s">
+        <span class="upd-h">Обновлены в ноябре 2026 года</span>
+        <span class="upd-i">Единое окно</span>
+        <span class="upd-i">Делегирование</span>
+        <span class="upd-i">Календарь платежей</span>
+        <span class="upd-i">Холдинговая структура</span>
+      </div>
+      <div class="note r" style="--d:.5s">Четыре приложения – Единое окно, Делегирование, Календарь платежей и Холдинговая структура – работают в Маркете с 2023–2024 годов.</div>
+    </section>
+
+    <!-- 5 plans -->
+    <section class="slide plans" data-slide-id="s04b-plans">
+      <div class="topline r" style="--d:0s"><span><b>Планы</b></span><span>04 / 18</span></div>
+      <div class="plans-grid">
+        <div class="plans-figure r" style="--d:.08s">
+          <div class="plans-num">15+</div>
+          <div class="plans-lbl">Планируем новых приложений<br>в 2027 году</div>
+        </div>
+        <div class="plans-right">
+          <h2 class="h2 r" style="--d:.12s">В 2027 году – ещё не меньше 15 приложений</h2>
+          <p class="lead r" style="--d:.18s">Узкоспециализированные и, наоборот, универсальные решения под разные сегменты: от крупных корпоративных внедрений до небольших организаций и уникальных отраслей.</p>
+          <div class="plans-card r" style="--d:.26s">
+            <div class="plans-h">Тестируем на живом опыте</div>
+            <p>Все наши разработки проходят проверку на живом опыте заказчиков. Их опыт и требования мы закладываем в проекты и приложения, поэтому рассчитываем на высокую адаптивность и глубокую интеграцию в реальный бизнес.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- holding -->
+    <section class="slide app" data-slide-id="s05-holding">
+        <div class="topline"><span><b>Продажам и финансам</b></span><span>05 / 18</span></div>
+      <div class="app-layout">
+        <div class="app-text r" style="--d:.06s">
+          <div class="kicker">Связи компаний</div>
+          <h2>Холдинговая структура</h2>
+          <p class="desc">Дерево группы прямо в карточке CRM: головная организация, филиалы, дочерние и ответственные по ним.</p>
+          <ul>
+            <li>Связи задаются между карточками компаний</li>
+<li>Переход от схемы к сделкам нужного юрлица</li>
+<li>Аналитика по одной компании или по всей группе</li>
+<li>Подсказки: на кого выйти и кого вовлечь в группе</li>
+<li>Лидирующее приложение портфеля по установкам</li>
+          </ul>
+        <div class="who"><div class="label">Кому</div><p>Отделам продаж и сопровождения: холдинги, филиальные сети и клиенты с несколькими юрлицами.</p></div>
+        </div>
+        <div class="viewer r" style="--d:.16s">
+          <div class="shots">
+            <img class="on" src="assets/image/holding-1.png" alt="Холдинговая структура – экран 1">
+            <img src="assets/image/holding-2.png" alt="Холдинговая структура – экран 2">
+            <img src="assets/image/holding-3.png" alt="Холдинговая структура – экран 3">
+            <img src="assets/image/holding-4.png" alt="Холдинговая структура – экран 4">
+          </div>
+          <div class="shot-bar"><button class="sbtn" data-prev>‹</button><span class="scount">1 / 4</span><button class="sbtn" data-next>›</button><div class="dots"><i class="on"></i><i></i><i></i><i></i></div><span class="shint">листайте экраны</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 payments -->
+    <section class="slide app" data-slide-id="s06-payments">
+      <div class="topline"><span><b>Продажам и финансам</b></span><span>06 / 18</span></div>
+      <div class="app-layout">
+        <div class="app-text r" style="--d:.06s">
+          <div class="kicker">Деньги в сделке</div>
+          <h2>Календарь платежей</h2>
+          <p class="desc">График поступлений внутри сделки: строки с суммой, датой и способом оплаты, остаток по договору.</p>
+          <ul>
+            <li>Остаток платежей считается автоматически</li>
+            <li>Результат расчётов сохраняется в поле карточки</li>
+<li>Отображение и расчёт включаются в настройках</li>
+<li>Аналитика платежей и контроль неоплаченных записей</li>
+          </ul>
+          <div class="who"><div class="label">Кому</div><p>Отделу продаж и финансовому менеджеру: видно, сколько пришло, сколько ждём и что просрочено.</p></div>
+        </div>
+        <div class="viewer r" style="--d:.16s">
+          <div class="shots">
+            <img class="on" src="assets/image/payments-1.png" alt="Календарь платежей – экран 1">
+            <img src="assets/image/payments-2.png" alt="Календарь платежей – экран 2">
+            <img src="assets/image/payments-3.png" alt="Календарь платежей – экран 3">
+            <img src="assets/image/payments-4.png" alt="Календарь платежей – экран 4">
+            <img src="assets/image/payments-5.png" alt="График платежей в карточке сделки CRM">
+          </div>
+          <div class="shot-bar"><button class="sbtn" data-prev>‹</button><span class="scount">1 / 5</span><button class="sbtn" data-next>›</button><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div><span class="shint">листайте экраны</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 single window -->
+    <section class="slide app" data-slide-id="s07-single-window">
+        <div class="topline"><span><b>Всем сотрудникам</b></span><span>07 / 18</span></div>
+      <div class="app-layout">
+        <div class="app-text r" style="--d:.06s">
+          <div class="kicker">Каталог знаний</div>
+          <h2>Единое окно</h2>
+          <p class="desc">Ссылки на документы, требования и рабочие ресурсы в одном месте: категории, папки, личные и общие подборки.</p>
+          <ul>
+            <li>Свободно формируемый элемент для координации сотрудников любой компании</li>
+            <li>Поддержка мобильного приложения и адаптивность</li>
+<li>Настройка карточек и ссылок в приложении</li>
+<li>Структура отображения настраивается в интерфейсе приложения</li>
+<li>Права доступа к разделам: администратор назначает сотрудников и отделы</li>
+<li>Запуск бизнес-процессов с дашборда, например согласование отпуска</li>
+<li>Условные поля в формах и темы оформления</li>
+          </ul>
+          <div class="who"><div class="label">Кому</div><p>Всем сотрудникам компании: доступы, закупки, согласование документов – без поиска ссылки в переписке.</p></div>
+        </div>
+        <div class="viewer r" style="--d:.16s">
+          <div class="shots">
+            <img class="on" src="assets/image/single-window-1.png" alt="Единое окно – экран 1">
+            <img src="assets/image/single-window-2.png" alt="Единое окно – экран 2">
+            <img src="assets/image/single-window-3.png" alt="Единое окно – экран 3">
+            <img src="assets/image/single-window-4.png" alt="Единое окно – экран 4">
+          </div>
+          <div class="shot-bar"><button class="sbtn" data-prev>‹</button><span class="scount">1 / 4</span><button class="sbtn" data-next>›</button><div class="dots"><i class="on"></i><i></i><i></i><i></i></div><span class="shint">листайте экраны</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 delegation -->
+    <section class="slide app" data-slide-id="s08-delegation">
+      <div class="topline"><span><b>Всем сотрудникам</b></span><span>08 / 18</span></div>
+      <div class="app-layout">
+        <div class="app-text r" style="--d:.06s">
+          <h2>Делегирование</h2>
+          <p class="desc">Передача задач, дел, сделок, лидов и элементов смарт-процессов заместителю – и возврат обратно.</p>
+          <ul>
+            <li>Категории записей выбираются индивидуально</li>
+<li>Закрытые записи не передаются</li>
+<li>Запуск вручную, роботом или бизнес-процессом</li>
+            <li>Делегирование на нескольких сотрудников и автоматический возврат от них</li>
+<li>Настройка доступа – персонально администратором портала</li>
+          </ul>
+          <div class="who"><div class="label">Кому</div><p>Любому сотруднику, которому администратор открыл доступ: отпуск, больничный, командировка, увольнение – работа не встаёт.</p></div>
+        </div>
+        <div class="viewer r" style="--d:.16s">
+          <div class="shots">
+            <img class="on" src="assets/image/delegation-1.png" alt="Делегирование – экран 1">
+            <img src="assets/image/delegation-2.png" alt="Делегирование – экран 2">
+            <img src="assets/image/delegation-3.png" alt="Делегирование – экран 3">
+            <img src="assets/image/delegation-4.png" alt="Делегирование – экран 4">
+          </div>
+          <div class="shot-bar"><button class="sbtn" data-prev>‹</button><span class="scount">1 / 4</span><button class="sbtn" data-next>›</button><div class="dots"><i class="on"></i><i></i><i></i><i></i></div><span class="shint">листайте экраны</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 vacations -->
+    <section class="slide app gallery" data-slide-id="s09-vacations">
+        <div class="topline"><span><b>Всем сотрудникам</b></span><span>09 / 18</span></div>
+      <div class="app-layout">
+        <div class="app-text r" style="--d:.06s">
+          <div class="kicker">Кадры</div>
+          <h2>Календарь отпусков (отсутствий)</h2>
+          <p class="desc">Планирование отсутствий, заявки и согласование: отпуска, больничные и отгулы с отборами по сотрудникам и подразделениям.</p>
+          <ul>
+            <li>Свои маршруты согласования по видам и отделам</li>
+            <li>Остатки отпусков, загрузка из CSV</li>
+<li>Сотрудник видит свои отсутствия и остаток отпуска в профиле</li>
+            <li>Планирование на 12 месяцев, аналитика за любой период</li>
+            <li>Дашборд руководителя и HR-специалиста по отпускам</li>
+            <li>Встроенный гид для администратора и пользователя приложения</li>
+<li>Настраиваемый лимит одновременного отсутствия по отделам (включая пересечение отсутствий)</li>
+<li>Аналитика и экспорт в Excel</li>
+<li>Отмена и планирование отмены отсутствий</li>
+<li>Настройка каналов уведомлений</li>
+          </ul>
+          <div class="who"><div class="label">Кому</div><p>Всем сотрудникам, а также кадровой службе и руководству: возможность синхронизации с Графиком отсутствий.</p></div>
+        </div>
+        <div class="viewer r" style="--d:.16s">
+          <div class="shots">
+            <img class="on" src="assets/image/vacations-02.jpg" alt="Календарь отпусков – встроенный гид для пользователей">
+            <img src="assets/image/vacations-03.jpg" alt="Календарь отпусков – гид по настройке для администраторов">
+            <img src="assets/image/vacations-07.jpg" alt="Календарь отпусков – экран 7">
+            <img src="assets/image/vacations-08.jpg" alt="Календарь отпусков – лимиты отсутствий">
+            <img src="assets/image/vacations-09.jpg" alt="Календарь отпусков – аналитика отпусков">
+          </div>
+          <div class="shot-bar"><button class="sbtn" data-prev>‹</button><span class="scount">1 / 5</span><button class="sbtn" data-next>›</button><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div><span class="shint">листайте экраны</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 competitors -->
+    <section class="slide app" data-slide-id="s10-competitors">
+      <div class="topline"><span><b>Продажам и финансам</b></span><span>10 / 18</span></div>
+      <div class="app-layout">
+        <div class="app-text r" style="--d:.06s">
+        <div class="kicker">Продажи</div>
+          <h2>Анализ конкурентов</h2>
+          <p class="desc">Конкурентный анализ, связанный со сделками и лидами: реестр тендеров, справочник конкурентов, карта участников закупки.</p>
+          <ul>
+            <li>Роли и влияние контактов в CRM</li>
+<li>Схема компании и неформальные связи</li>
+<li>Аналитика побед и причин проигрышей</li>
+<li>Снимки конкурентной картины на каждом этапе сделки</li>
+<li>Задачи и инструкции по ролям контактов</li>
+          </ul>
+          <div class="who"><div class="label">Кому</div><p>Продажам, пресейлу и тендерным командам, которые работают с конкурентными сделками.</p></div>
+        </div>
+        <div class="viewer r" style="--d:.16s">
+          <div class="shots">
+            <img class="on" src="assets/image/competitors-1.png" alt="Анализ конкурентов – экран 1">
+            <img src="assets/image/competitors-2.png" alt="Анализ конкурентов – экран 2">
+            <img src="assets/image/competitors-3.png" alt="Анализ конкурентов – экран 3">
+            <img src="assets/image/competitors-4.png" alt="Анализ конкурентов – экран 4">
+          </div>
+          <div class="shot-bar"><button class="sbtn" data-prev>‹</button><span class="scount">1 / 4</span><button class="sbtn" data-next>›</button><div class="dots"><i class="on"></i><i></i><i></i><i></i></div><span class="shint">листайте экраны</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 legal -->
+    <section class="slide app" data-slide-id="s11-legal">
+      <div class="topline"><span><b>Службам внутри компании</b></span><span>11 / 18</span></div>
+      <div class="app-layout">
+        <div class="app-text r" style="--d:.06s">
+          <div class="kicker">Юридическая служба</div>
+          <h2>Юридический отдел</h2>
+          <p class="desc">Три реестра на смарт-процессах: согласование договоров, управление доверенностями и претензионная работа.</p>
+          <ul>
+            <li>Исходные и итоговые файлы, причины отказа</li>
+            <li>Контроль срока действия доверенностей и отзыв завершившихся доверенностей</li>
+<li>Настраиваемые списки согласуемых документов</li>
+<li>Входящие и исходящие претензии, судебное урегулирование</li>
+<li>Первое опубликованное цифровое рабочее место портфеля</li>
+<li>Рост установок от месяца к месяцу</li>
+          </ul>
+          <div class="who"><div class="label">Кому</div><p>Юридическим отделам компаний любого сектора: B2B, услуги, производство, дистрибуция.</p></div>
+        </div>
+        <div class="viewer r" style="--d:.16s">
+          <div class="shots">
+            <img class="on" src="assets/image/legal-1.png" alt="Юридический отдел – экран 1">
+            <img src="assets/image/legal-2.png" alt="Юридический отдел – экран 2">
+            <img src="assets/image/legal-3.png" alt="Юридический отдел – экран 3">
+            <img src="assets/image/legal-4.png" alt="Юридический отдел – экран 4">
+          </div>
+          <div class="shot-bar"><button class="sbtn" data-prev>‹</button><span class="scount">1 / 4</span><button class="sbtn" data-next>›</button><div class="dots"><i class="on"></i><i></i><i></i><i></i></div><span class="shint">листайте экраны</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 procurement -->
+    <section class="slide app" data-slide-id="s12-procurement">
+      <div class="topline"><span><b>Службам внутри компании</b></span><span>12 / 18</span></div>
+      <div class="app-layout">
+        <div class="app-text r" style="--d:.06s">
+          <div class="kicker">Снабжение</div>
+          <h2>Закупки</h2>
+          <p class="desc">Согласование и исполнение потребностей подразделений в товарах, работах и услугах – от заявки до приёмки.</p>
+          <ul>
+<li>Несколько воронок для разных типов закупок в компании</li>
+<li>Гибкий маршрут согласования в отдельном смарт-процессе</li>
+<li>Согласование заявок и контроль лимита выделенных средств</li>
+<li>Превышение лимита – повторное согласование</li>
+<li>Реестр предложений поставщиков: номер и дата КП</li>
+          </ul>
+          <div class="who"><div class="label">Кому</div><p>Отделам закупок, АХО, складам и подразделениям-заказчикам.</p></div>
+        </div>
+        <div class="viewer r" style="--d:.16s">
+          <div class="shots">
+            <img class="on" src="assets/image/procurement-1.jpg" alt="Закупки – экран 1">
+            <img src="assets/image/procurement-2.jpg" alt="Закупки – экран 2">
+            <img src="assets/image/procurement-3.jpg" alt="Закупки – экран 3">
+            <img src="assets/image/procurement-4.jpg" alt="Закупки – экран 4">
+          </div>
+          <div class="shot-bar"><button class="sbtn" data-prev>‹</button><span class="scount">1 / 4</span><button class="sbtn" data-next>›</button><div class="dots"><i class="on"></i><i></i><i></i><i></i></div><span class="shint">листайте экраны</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 aho -->
+    <section class="slide app" data-slide-id="s13-aho">
+      <div class="topline"><span><b>Службам внутри компании</b></span><span>13 / 18</span></div>
+      <div class="app-layout">
+        <div class="app-text r" style="--d:.06s">
+          <div class="kicker">Хозяйственная служба</div>
+          <h2>Сервис-деск для АХО</h2>
+          <p class="desc">Заявки сотрудников на ремонт, обслуживание помещений и офисные закупки – с согласованием, исполнителями и приёмкой.</p>
+          <ul>
+            <li>Легко настраиваемые типы работ, приоритеты и роли участников</li>
+            <li>Предустановлены автоматические напоминания о просрочке на 1-й, 2-й и 7-й день</li>
+<li>Возврат на доработку с комментарием</li>
+<li>Минимальный порог входа для понимания принципов работы процесса и использования рабочего места</li>
+<li>Приёмка работ и фиксация результата в системе</li>
+          </ul>
+          <div class="who"><div class="label">Кому</div><p>Административно-хозяйственному отделу и всем сотрудникам компании.</p></div>
+        </div>
+        <div class="viewer r" style="--d:.16s">
+          <div class="shots">
+            <img class="on" src="assets/image/aho-1.png" alt="Сервис-деск для АХО – экран 1">
+            <img src="assets/image/aho-2.png" alt="Сервис-деск для АХО – экран 2">
+            <img src="assets/image/aho-3.png" alt="Сервис-деск для АХО – экран 3">
+            <img src="assets/image/aho-4.png" alt="Сервис-деск для АХО – экран 4">
+          </div>
+          <div class="shot-bar"><button class="sbtn" data-prev>‹</button><span class="scount">1 / 4</span><button class="sbtn" data-next>›</button><div class="dots"><i class="on"></i><i></i><i></i><i></i></div><span class="shint">листайте экраны</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 tech -->
+    <section class="slide app" data-slide-id="s14-tech">
+      <div class="topline"><span><b>Службам внутри компании</b></span><span>14 / 18</span></div>
+      <div class="app-layout">
+        <div class="app-text r" style="--d:.06s">
+          <div class="kicker">Сервисная служба</div>
+          <h2>Обслуживание техники</h2>
+          <p class="desc">Ремонт и обслуживание транспорта, спецтехники, производственного оборудования.</p>
+          <ul>
+            <li>Заявки, исполнение работ и реестр техники</li>
+            <li>Наработка, ответственные, параметры ТО</li>
+<li>Плановое ТО настраивается вручную или бизнес-процессом</li>
+          </ul>
+          <div class="who"><div class="label">Кому</div><p>Компаниям с парком техники и собственной сервисной службой.</p></div>
+        </div>
+        <div class="viewer r" style="--d:.16s">
+          <div class="shots">
+            <img class="on" src="assets/image/tech-1.png" alt="Обслуживание техники – экран 1">
+            <img src="assets/image/tech-2.png" alt="Обслуживание техники – экран 2">
+            <img src="assets/image/tech-3.png" alt="Обслуживание техники – экран 3">
+            <img src="assets/image/tech-4.png" alt="Обслуживание техники – экран 4">
+          </div>
+          <div class="shot-bar"><button class="sbtn" data-prev>‹</button><span class="scount">1 / 4</span><button class="sbtn" data-next>›</button><div class="dots"><i class="on"></i><i></i><i></i><i></i></div><span class="shint">листайте экраны</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 geodesy (one solution, two variants) -->
+    <section class="slide app" data-slide-id="s15-geodesy">
+      <div class="topline"><span><b>Отраслям</b></span><span>15 / 18</span></div>
+      <div class="app-layout">
+        <div class="app-text r" style="--d:.06s">
+          <div class="kicker">Изыскания и кадастр</div>
+          <h2>Геодезия, кадастр и 3D-сканирование</h2>
+        <p class="desc">Одно решение в двух вариантах: отраслевая CRM вокруг сделки или цифровое рабочее место вокруг смарт-процессов – от заявки и выезда до камеральной обработки, сдачи и оплаты. Цифровое рабочее место подходит и направлениям внутри компании.</p>
+          <ul>
+            <li>Заказ в сделке, объекты и работы в связанных процессах</li>
+<li>Два ключевых бизнес-процесса: готовность к выезду и приёмка</li>
+<li>Контроль этапов, замечаний и оплаты услуг</li>
+<li>Отрасль с низкой автоматизацией – около 20 000 заказчиков</li>
+          </ul>
+          <div class="who"><div class="label">Кому</div><p>Изыскательским организациям, кадастровым инженерам, командам лазерного сканирования и 3D.</p></div>
+        </div>
+        <div class="viewer r" style="--d:.16s">
+          <div class="variants">
+            <button type="button" data-v="0" class="on">Отраслевая CRM</button>
+            <button type="button" data-v="4">Цифровое рабочее место</button>
+          </div>
+          <div class="shots">
+            <img class="on" src="assets/image/geodesy-1.png" alt="Геодезия (отраслевая CRM) – экран 1">
+            <img src="assets/image/geodesy-2.png" alt="Геодезия (отраслевая CRM) – экран 2">
+            <img src="assets/image/geodesy-3.png" alt="Геодезия (отраслевая CRM) – экран 3">
+            <img src="assets/image/geodesy-4.png" alt="Геодезия (отраслевая CRM) – экран 4">
+            <img src="assets/image/geodesy-crm-1.png" alt="Геодезия (цифровое рабочее место) – экран 1">
+            <img src="assets/image/geodesy-crm-2.png" alt="Геодезия (цифровое рабочее место) – экран 2">
+            <img src="assets/image/geodesy-crm-3.png" alt="Геодезия (цифровое рабочее место) – экран 3">
+            <img src="assets/image/geodesy-crm-4.png" alt="Геодезия (цифровое рабочее место) – экран 4">
+          </div>
+          <div class="shot-bar"><button class="sbtn" data-prev>‹</button><span class="scount">1 / 8</span><button class="sbtn" data-next>›</button><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="shint">листайте экраны</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17 autoservice -->
+    <section class="slide app" data-slide-id="s17-autoservice">
+      <div class="topline"><span><b>Отраслям</b></span><span>16 / 18</span></div>
+      <div class="app-layout">
+        <div class="app-text r" style="--d:.06s">
+          <div class="kicker">СТО и детейлинг</div>
+          <h2>Автосервис</h2>
+          <p class="desc">Пять воронок: запись клиентов, ремонт, мойка и детейлинг, закупка запчастей, плановое обслуживание.</p>
+          <ul>
+            <li>Бронирование подъёмников и постов</li>
+<li>Диагностика, повреждения, фото и видео</li>
+<li>Параметры автомобиля и дата следующего ТО</li>
+<li>Универсально: адаптация под сервис силами интегратора</li>
+<li>Сценарии для работы с телефона, без компьютера</li>
+<li>Доступно на базовом тарифе</li>
+          </ul>
+<div class="who"><div class="label">Кому</div><p>Станциям технического обслуживания, автомойкам, шиномонтажам, детейлинг-центрам и автопаркам.</p></div>
+        </div>
+        <div class="viewer r" style="--d:.16s">
+          <div class="shots">
+            <img class="on" src="assets/image/autoservice-1.png" alt="Автосервис – экран 1">
+            <img src="assets/image/autoservice-2.png" alt="Автосервис – экран 2">
+            <img src="assets/image/autoservice-3.png" alt="Автосервис – экран 3">
+            <img src="assets/image/autoservice-4.png" alt="Автосервис – экран 4">
+          </div>
+          <div class="shot-bar"><button class="sbtn" data-prev>‹</button><span class="scount">1 / 4</span><button class="sbtn" data-next>›</button><div class="dots"><i class="on"></i><i></i><i></i><i></i></div><span class="shint">листайте экраны</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 18 sawmill -->
+    <section class="slide app" data-slide-id="s18-sawmill">
+      <div class="topline"><span><b>Отраслям</b></span><span>17 / 18</span></div>
+      <div class="app-layout">
+        <div class="app-text r" style="--d:.06s">
+          <div class="kicker">Деревообработка</div>
+          <h2>Лесопилка</h2>
+          <p class="desc">Заказ на пиломатериалы от обращения до производства, отгрузки и рассмотрения рекламаций.</p>
+          <ul>
+            <li>Спецификация: порода, объём, сорт, влажность, раскрой</li>
+<li>Задания по участкам цеха и контроль сроков</li>
+        <li>Отгрузка с документами и рекламации с решением</li>
+        <li>Низкая автоматизация отрасли и рост производства</li>
+        <li>Холодные продажи и небольшой чек</li>
+        <li>В разработке – версия отраслевого сценария под базовый тариф</li>
+          </ul>
+          <div class="who"><div class="label">Кому</div><p>Лесопилкам, столярным цехам и деревообрабатывающим производствам.</p></div>
+        </div>
+        <div class="viewer r" style="--d:.16s">
+          <div class="shots">
+            <img class="on" src="assets/image/sawmill-1.png" alt="Лесопилка – экран 1">
+            <img src="assets/image/sawmill-2.png" alt="Лесопилка – экран 2">
+            <img src="assets/image/sawmill-3.png" alt="Лесопилка – экран 3">
+            <img src="assets/image/sawmill-4.png" alt="Лесопилка – экран 4">
+          </div>
+          <div class="shot-bar"><button class="sbtn" data-prev>‹</button><span class="scount">1 / 4</span><button class="sbtn" data-next>›</button><div class="dots"><i class="on"></i><i></i><i></i><i></i></div><span class="shint">листайте экраны</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 19 close -->
+    <section class="slide closing" data-slide-id="s19-close">
+      <div class="topline r" style="--d:0s"><span><b>Итог</b></span><span>18 / 18</span></div>
+      <div style="margin-top:auto"></div>
+      <div class="big r" style="--d:.08s">Платформа даёт механизмы.</div>
+      <p class="sub r" style="--d:.22s">Мы предлагаем сценарии их использования и готовые решения.<br>Пользователи получают готовый продукт и лучше понимают свои потребности.</p>
+      <div class="rule r" style="--d:.32s"></div>
+      <div class="cover-foot r" style="--d:.42s"><span>Отдел внедрения Битрикс24</span><span>Спасибо за просмотр!</span></div>
+    </section>
+
+  </div>
+</div>
+
+<div class="detail-modal" id="detailModal" role="dialog" aria-modal="true" aria-label="Сценарии применения">
+  <div class="detail-card">
+    <div class="detail-head">
+      <div>
+        <div class="dk" id="dmKicker"></div>
+        <h2 id="dmTitle"></h2>
+        <p id="dmDesc"></p>
+      </div>
+      <button class="detail-close" id="dmClose" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="dcol">
+        <div class="dcol-h">Сценарии применения</div>
+        <div class="scn" id="dmScn"></div>
+      </div>
+      <div class="dcol">
+        <div class="dsec">
+          <div class="dcol-h">Как устроено</div>
+          <ol class="steps" id="dmSteps"></ol>
+        </div>
+        <div class="dsec">
+          <div class="dcol-h">Роли</div>
+          <ul class="roles" id="dmRoles"></ul>
+        </div>
+        <div class="dsec">
+          <div class="dcol-h">Требования</div>
+          <div class="req" id="dmReq"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="hud">
+  <div id="counter">01 / 19</div>
+  <div class="nav">
+    <button id="prev" type="button" aria-label="Назад">←</button>
+    <button id="next" type="button" aria-label="Вперёд">→</button>
+  </div>
+</div>
+
+<script>
+  (function(){
+    var stage = document.getElementById('stage');
+    var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+    var counter = document.getElementById('counter');
+    var progress = document.getElementById('progress');
+    var prev = document.getElementById('prev');
+    var next = document.getElementById('next');
+    var index = 0;
+
+    function pad(n){ return n < 10 ? '0' + n : '' + n; }
+
+    function render(){
+      for (var i = 0; i < slides.length; i++){
+        slides[i].classList.toggle('active', i === index);
+      }
+      counter.textContent = pad(index + 1) + ' / ' + pad(slides.length);
+      progress.style.width = ((index + 1) / slides.length * 100) + '%';
+      prev.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+    }
+
+    function go(n){
+      index = Math.max(0, Math.min(slides.length - 1, n));
+      render();
+    }
+
+    function fit(){
+      var k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'scale(' + k + ')';
+    }
+
+    /* galleries */
+    var galleries = [];
+    Array.prototype.forEach.call(document.querySelectorAll('.viewer'), function(viewer){
+      var imgs = viewer.querySelectorAll('.shots img');
+      var dots = viewer.querySelectorAll('.dots i');
+      var vbtns = viewer.querySelectorAll('.variants button');
+      var count = viewer.querySelector('.scount');
+      var cur = 0;
+      var state = {imgs: imgs, dots: dots, count: count, cur: 0};
+      galleries.push(state);
+
+      function show(n){
+        state.cur = (n + imgs.length) % imgs.length;
+        for (var i = 0; i < imgs.length; i++){
+          imgs[i].classList.toggle('on', i === state.cur);
+        }
+        for (var j = 0; j < dots.length; j++){
+          dots[j].classList.toggle('on', j === state.cur);
+        }
+        count.textContent = (state.cur + 1) + ' / ' + imgs.length;
+        if (vbtns.length){
+          var act = 0;
+          for (var v = 0; v < vbtns.length; v++){
+            if (state.cur >= parseInt(vbtns[v].getAttribute('data-v'), 10)) act = v;
+          }
+          for (var w = 0; w < vbtns.length; w++){
+            vbtns[w].classList.toggle('on', w === act);
+          }
+        }
+      }
+
+      var bPrev = viewer.querySelector('[data-prev]');
+      var bNext = viewer.querySelector('[data-next]');
+      if (bPrev) bPrev.addEventListener('click', function(e){ e.stopPropagation(); show(state.cur - 1); });
+      if (bNext) bNext.addEventListener('click', function(e){ e.stopPropagation(); show(state.cur + 1); });
+      Array.prototype.forEach.call(vbtns, function(b){
+        b.addEventListener('click', function(e){ e.stopPropagation(); show(parseInt(b.getAttribute('data-v'), 10)); });
+      });
+      Array.prototype.forEach.call(dots, function(d, i){
+        d.addEventListener('click', function(e){ e.stopPropagation(); show(i); });
+      });
+      var shots = viewer.querySelector('.shots');
+      if (shots) shots.addEventListener('click', function(){ show(state.cur + 1); });
+    });
+
+    prev.addEventListener('click', function(){ go(index - 1); });
+    next.addEventListener('click', function(){ go(index + 1); });
+
+    window.addEventListener('keydown', function(e){
+      if (window.__detailOpen) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' '){ e.preventDefault(); go(index + 1); }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); go(index - 1); }
+      if (e.key === 'Home'){ go(0); }
+      if (e.key === 'End'){ go(slides.length - 1); }
+    });
+
+    window.addEventListener('resize', fit);
+    fit();
+    render();
+  })();
+</script>
+
+<script>
+(function(){
+  var DETAILS = {
+    "s05-holding": {
+      kicker: "Продажам и финансам · связи компаний",
+      title: "Холдинговая структура",
+      desc: "Дерево группы компаний прямо в карточке CRM: головная организация, филиалы, дочерние и ответственные по ним. Схема помогает находить связанные юрлица и переходить от структуры к сделкам.",
+      spheres: ["Холдинги", "Филиальные сети", "Группы компаний", "Клиенты с несколькими юрлицами"],
+      scn: [
+        ["Структура группы в карточке", "Открыли компанию – видно её место относительно головной, дочерних и компаний того же уровня."],
+        ["Переход к работе юрлица", "Выбор компании открывает список её сделок: от оргсхемы сразу к текущим сделкам подразделения."],
+        ["Клиент с несколькими юрлицами", "Продажи и сопровождение видят все связанные компании и ответственных по каждой."],
+        ["Аналитика по группе", "Смотрят показатели одной компании или всей группы, не собирая связи вручную."],
+        ["Подсказки коллегам", "Менеджер холдинга видит, на кого выйти и кого вовлечь, чтобы расширить сделку."]
+      ],
+      steps: ["Связи задаются между карточками компаний CRM", "Дерево показывает положение текущей организации", "Для компаний отображаются ответственные сотрудники", "Выбор компании открывает её сделки"],
+      roles: [["Продажи и сопровождение", "навигация по связанным юрлицам"], ["Руководство", "обзор структуры группы"], ["Администратор", "настройка связей между карточками"]],
+      req: "Облачный Битрикс24. Иерархические связи задаются между карточками компаний CRM."
+    },
+    "s06-payments": {
+      kicker: "Продажам и финансам · деньги в сделке",
+      title: "Календарь платежей",
+      desc: "График поступлений внутри сделки: строки с суммой, датой и способом оплаты, автоматический остаток по договору.",
+      spheres: ["Продажи", "Финансы", "Договоры с рассрочкой", "Проекты с этапами"],
+      scn: [
+        ["Оплата частями", "Договор с несколькими платежами – каждая строка с суммой, датой и способом оплаты."],
+        ["Остаток по договору", "Остаток считается как разница между суммой сделки и суммой записей календаря."],
+        ["Просроченные платежи", "Видно, сколько пришло, сколько ждём и что просрочено."],
+        ["Результат в карточке", "Итог сохраняется в выбранное числовое или денежное поле сделки."],
+      ],
+      steps: ["Пользователь добавляет строки: сумма, дата, способ оплаты", "Остаток считается автоматически", "Результат пишется в поле карточки", "Отображение и расчёт включаются в настройках"],
+      roles: [["Менеджер", "ведёт график по сделке"], ["Финансовый менеджер", "контролирует поступления"], ["Администратор", "включает календарь и поле расчёта"]],
+      req: "Облачный портал. Для результата нужно числовое или денежное поле карточки."
+    },
+    "s07-single-window": {
+      kicker: "Всем сотрудникам · каталог знаний",
+      title: "Единое окно",
+      desc: "Каталог ссылок на документы, требования, веб-ресурсы и рабочие материалы в одном месте: категории, папки, личные и общие подборки.",
+      spheres: ["Все сотрудники", "Проектные команды", "Онбординг", "Отделы"],
+      scn: [
+        ["Доступы к сервисам", "Ссылки на рабочие ресурсы собраны в одном каталоге, а не в переписке."],
+        ["Регламенты и требования", "Документы распределены по категориям и папкам."],
+        ["Онбординг новичка", "Личная подборка ссылок на первый рабочий день."],
+        ["Ресурсы проекта", "Общий раздел для команды или проекта."],
+        ["Права на разделы", "Администратор назначает сотрудников и отделы, которым доступен раздел и его настройка."],
+        ["Запуск процесса", "С дашборда запускается бизнес-процесс, например согласование отпуска, с формой и условными полями."]
+      ],
+      steps: ["Ссылки распределяются по категориям и папкам", "Создаются личные подборки и общие разделы", "Каталог ведётся на штатном инструменте списков", "Есть мобильный сценарий в галерее Маркета"],
+      roles: [["Сотрудник", "пользуется каталогом"], ["Владелец раздела", "ведёт структуру и наполнение"], ["Администратор", "настраивает доступы"]],
+      req: "Облачный тариф «Профессиональный» и выше либо любая коробочная редакция."
+    },
+    "s08-delegation": {
+      kicker: "Всем сотрудникам · отсутствия",
+      title: "Делегирование",
+      desc: "Передача задач, дел, сделок, лидов и элементов смарт-процессов заместителю на время отсутствия – и возврат обратно.",
+      spheres: ["Отпуск", "Больничный", "Командировка", "Увольнение"],
+      scn: [
+        ["Отпуск руководителя", "Задачи и сделки переходят заместителю, работа не встаёт."],
+        ["Больничный", "Дела и лиды передаются в один клик."],
+        ["Увольнение", "Записи передаются до ухода сотрудника."],
+        ["Возврат после отсутствия", "Обратная операция возвращает ранее переданные записи."]
+      ],
+      steps: ["Выбор отсутствующего, заместителя и вида отсутствия", "Записи можно распределить на нескольких сотрудников", "Выбор категорий передаваемых записей", "Перенос сохраняет данные для возврата", "Закрытые задачи и дела исключаются", "Запуск вручную, роботом или бизнес-процессом"],
+      roles: [["Руководитель", "инициирует передачу"], ["Заместитель", "принимает записи"], ["Администратор", "настраивает сценарий"]],
+      req: "Облачный тариф «Профессиональный» и выше либо коробочная редакция."
+    },
+    "s09-vacations": {
+      kicker: "Всем сотрудникам · кадры",
+      title: "Календарь отпусков (отсутствий)",
+      desc: "Планирование отсутствий, заявки и согласование: отпуска, больничные и отгулы с отборами по сотрудникам, подразделениям и статусам.",
+      spheres: ["Кадры", "Подразделения", "Производство со сменами", "Сезонный бизнес"],
+      scn: [
+        ["Календарь на год", "Отпуска, больничные и отгулы в одном календаре с масштабом месяц/квартал/год и отборами по отделам."],
+        ["Свои маршруты", "Для каждого вида отсутствия и отдела – свой маршрут согласования и отзыва."],
+        ["Лимиты отсутствующих", "Ограничение числа одновременно отсутствующих и дней пересечения по отделам."],
+        ["Остатки и CSV", "Шаблон загрузки остатков: начислено, в заявке, доступно; выгрузка и аналитика в Excel."],
+        ["Гиды и аналитика", "Встроенный гид для сотрудников и гид для администраторов; дашборд по неиспользованным отпускам и больничным."],
+        ["Отмена отсутствия", "Заявку можно отменить, в том числе запланировать отмену заранее."],
+        ["Уведомления", "Каналы уведомлений настраиваются под процессы компании."]
+      ],
+      steps: ["Сотрудник подаёт заявку прямо из календаря", "Заявка проходит маршрут по виду отсутствия и отделу", "Утверждение создаёт записи в календаре и отсутствиях", "Кадры ведут остатки, лимиты и маршруты", "Аналитика и экспорт"],
+      roles: [["Сотрудник", "подаёт заявку"], ["Руководитель", "согласует"], ["Кадровая служба", "остатки, лимиты, маршруты, аналитика"], ["Администратор", "настройка прав и лимитов"]],
+      req: "Облачный Битрикс24; нужны права на календарь и отсутствия."
+    },
+    "s10-competitors": {
+      kicker: "Продажам и финансам · тендеры",
+      title: "Анализ конкурентов",
+      desc: "Конкурентный анализ, связанный со сделками и лидами: реестр тендеров, справочник конкурентов, карта участников закупки и схема компании.",
+      spheres: ["Продажи", "Пресейл", "Тендеры", "Госзакупки"],
+      scn: [
+        ["Тендер", "Реестр тендеров с предложениями конкурентов, преимуществами и угрозами."],
+        ["Карта участников", "Роли и влияние контактов CRM в закупке."],
+        ["Схема компании", "Подчинение и неформальные связи внутри компании конкурента."],
+        ["Разбор результата", "Доля побед, причины проигрышей и план действий в задачах."],
+        ["Снимки по этапам", "На каждом этапе сделки сохраняется новая версия конкурентной картины – видно, что менялось."],
+        ["Инструкции по ролям", "Для продавца – роли контактов и вопросы к каждому участнику закупки."]
+      ],
+      steps: ["Реестр тендеров и справочник конкурентов", "Фиксация предложений и версий анализа", "Риски и оценка сделки связываются с задачами", "Аналитика результатов и экспорт в Excel"],
+      roles: [["Продажи", "ведут анализ по сделке"], ["Пресейл", "готовит материалы"], ["Руководитель", "смотрит аналитику побед"]],
+      req: "Облачный портал. Внешний поиск тендеров и автосбор данных о конкурентах не предусмотрены."
+    },
+    "s11-legal": {
+      kicker: "Службам внутри компании · юридическая служба",
+      title: "Юридический отдел",
+      desc: "Три реестра на смарт-процессах: согласование договоров, управление доверенностями и претензионная работа – с задачами и напоминаниями.",
+      spheres: ["B2B", "Услуги", "Производство", "Дистрибуция"],
+      scn: [
+        ["Согласование договора", "Маршрут по согласующим, исходные и итоговые файлы, причина отказа."],
+        ["Доверенности", "Заявка, выдача, контроль срока, отзыв и архив; напоминания за 14 дней до окончания."],
+        ["Претензии", "Входящие и исходящие, переговоры, частичная оплата, судебное урегулирование."],
+        ["Связь с CRM", "Претензия запускается из карточки сделки, компании или контакта."]
+      ],
+      steps: ["Заявка с документом и типом", "Принятие в работу и назначение согласующих", "Согласование с задачами и напоминаниями", "Доработка при замечаниях", "Фиксация результата: согласовано или отклонено"],
+      roles: [["Инициатор", "создаёт заявку"], ["Юрист", "ведёт реестр и маршрут"], ["Согласующие", "принимают решение"], ["Руководитель", "контролирует сроки"]],
+      req: "Тариф «Профессиональный»; установка и первичная настройка – администратором CRM."
+    },
+    "s12-procurement": {
+      kicker: "Службам внутри компании · снабжение",
+      title: "Закупки",
+      desc: "Согласование и исполнение потребностей подразделений в товарах, работах и услугах – от заявки и лимита до приёмки.",
+      spheres: ["Закупки", "АХО", "Склады", "Подразделения-заказчики"],
+      scn: [
+        ["Заявка на ТМЦ", "Потребность, количество, сумма и согласованный лимит в одной заявке."],
+        ["Закупка у поставщика", "Позиции, коммерческие предложения поставщиков, счета и приёмка."],
+        ["Своими силами", "Отдельная воронка для исполнения внутренними ресурсами."],
+        ["Превышение лимита", "Внешняя закупка уходит на повторное согласование."]
+      ],
+      steps: ["Заявка с позициями и лимитом", "Бизнес-процесс проверяет заполнение и нумерует", "Согласующие фиксируют решения", "Частичная поставка оставляет заявку в исполнении", "Полная приёмка завершает маршрут"],
+      roles: [["Заказчик", "формирует потребность"], ["Закупщик", "ведёт поставщиков и КП"], ["Согласующий", "утверждает лимит"], ["Кладовщик", "принимает поставку"]],
+      req: "Тариф «Профессиональный». После установки администратор настраивает связи, роли и правило согласования."
+    },
+    "s13-aho": {
+      kicker: "Службам внутри компании · хозяйственная служба",
+      title: "Сервис-деск для АХО",
+      desc: "Заявки сотрудников на ремонт, обслуживание помещений и офисные закупки – с согласованием, исполнителями и приёмкой результата.",
+      spheres: ["Офис", "Ретейл", "Производство", "Сети и аренда"],
+      scn: [
+        ["Поломка в офисе", "Заявка с фото проблемы, местом и желаемым сроком."],
+        ["Офисная закупка", "Согласование с уполномоченным и назначение исполнителей."],
+        ["Ремонт помещения", "Тип работ, приоритет и ответственный специалист АХО."],
+        ["Приёмка", "Инициатор принимает работу или возвращает на доработку с комментарием."]
+      ],
+      steps: ["Новая заявка с типом работ и файлами", "Принята в работу, назначены исполнители", "Согласование при необходимости", "Выполнение работ с фото результата", "Приёмка или доработка", "Выполнено либо отклонено"],
+      roles: [["Инициатор", "подаёт заявку и принимает"], ["Специалист АХО", "принимает и назначает"], ["Согласующий", "утверждает"], ["Исполнитель", "выполняет работы"]],
+      req: "Тариф «Профессиональный». Единый смарт-процесс с общей воронкой и типами работ."
+    },
+    "s14-tech": {
+      kicker: "Службам внутри компании · сервисная служба",
+      title: "Обслуживание техники",
+      desc: "Ремонт и обслуживание транспорта, спецтехники и производственного оборудования: заявки, исполнение работ и реестр техники.",
+      spheres: ["Автопарк", "Спецтехника", "Производственное оборудование", "Парк техники"],
+      scn: [
+        ["Поломка станка", "Заявка по конкретной единице из реестра техники."],
+        ["Плановое ТО", "Настраиваемый бизнес-процесс по наработке и параметрам ТО."],
+        ["Ремонт спецтехники", "Инженер ведёт работу по стадиям исполнения."],
+        ["Приёмка и акты", "Инициатор принимает или возвращает; акты прикладываются файлами."]
+      ],
+      steps: ["Заявка по единице техники из реестра", "Автоматически создаётся связанный элемент в воронке инженеров", "Инженер ведёт работу по стадиям", "Инициатор принимает или отправляет на доработку", "Обе воронки закрываются, акты – файлами"],
+      roles: [["Инициатор", "подаёт заявку и принимает"], ["Инженер", "распределяет работы"], ["Исполнитель", "фиксирует материалы и результат"], ["Сервисная служба", "ведёт реестр техники"]],
+      req: "Тариф «Профессиональный»; настройка связей и прав – администратором."
+    },
+    "s15-geodesy": {
+      kicker: "Отраслям · изыскания и кадастр",
+      title: "Геодезия, кадастр и 3D-сканирование",
+      desc: "Одно решение в двух вариантах: отраслевая CRM вокруг сделки или цифровое рабочее место вокруг смарт-процессов. От заявки и выезда до камеральной обработки, технической проверки, сдачи и оплаты.",
+      spheres: ["Изыскания", "Кадастр", "Лазерное сканирование", "3D-моделирование"],
+      scn: [
+        ["Два варианта внедрения", "Отраслевая CRM – каркас вокруг сделки; цифровое рабочее место – объекты и задания в отдельных смарт-процессах."],
+        ["Выезд на площадку", "Карточка объекта: площадки, координаты, доступ на объект."],
+        ["Камеральная обработка", "Задания с исполнителями, сроками и критериями готовности."],
+        ["Сдача и оплата", "Контроль этапов, замечаний и оплаты в одной карточке."],
+        ["Низкая автоматизация", "Отрасль почти не автоматизирована: около 20 000 потенциальных заказчиков."]
+      ],
+      steps: ["Заказ в сделке", "Объекты и работы в связанных процессах", "Роботы создают контрольные дела и задачи", "БП проверяет готовность к выезду", "БП принимает технический результат"],
+      roles: [["Менеджер", "ведёт заказ и сделку"], ["Геодезист", "выполняет работы"], ["Техническая проверка", "принимает результат"], ["Руководитель", "контролирует этапы и оплату"]],
+      req: "Облачный тариф «Профессиональный» или «Энтерпрайз». Импорт заменяет настройки CRM."
+    },
+    "s16-geodesy-crm": {
+      kicker: "Отраслям / направлениям внутри компании · изыскания и кадастр",
+      title: "Геодезия ЦРМ",
+      desc: "Вариант решения на смарт-процессах: заказ в сделке, площадки и отдельные задания – в связанных процессах объектов и работ.",
+      spheres: ["Изыскания", "Кадастр", "Гибкий контур объектов", "Проектные команды"],
+      scn: [
+        ["Объекты и задания", "Площадки и работы ведутся как отдельные смарт-процессы."],
+        ["Подготовка сделки", "Контроль ТКП, договора и аванса."],
+        ["Полевые и камеральные работы", "Этапы с задачами и замечаниями."],
+        ["Передача результата", "Документы и оплата в связанных карточках."]
+      ],
+      steps: ["Заказ клиента в сделке", "Площадки в смарт-процессе объектов", "Задания в смарт-процессе работ", "Роботы создают задачи и дела", "БП подтверждают готовность к выезду и приёмку"],
+      roles: [["Менеджер", "ведёт сделку"], ["Геодезист", "выполняет задания"], ["Техническая проверка", "принимает результат"], ["Руководитель", "контролирует этапы"]],
+      req: "Облачный тариф «Профессиональный» и выше. При импорте возможна замена настроек CRM."
+    },
+    "s17-autoservice": {
+      kicker: "Отраслям · СТО и детейлинг",
+      title: "Автосервис",
+      desc: "Отраслевая CRM для СТО, автомоек, шиномонтажей, детейлинг-центров и автопарков: пять воронок от записи клиента до планового обслуживания.",
+      spheres: ["СТО", "Автомойки", "Детейлинг", "Шиномонтаж", "Автопарки"],
+      scn: [
+        ["Запись клиента", "Воронка записи и бронирование подъёмников и постов."],
+        ["Ремонт", "Диагностика, повреждения, фото и видео, назначение механиков."],
+        ["Закупка запчастей", "Детали, цены, счета и поставки у закупщика."],
+        ["Плановое ТО", "Дата следующего ТО и приглашения на обслуживание."],
+        ["Повторные обращения", "Контроль качества и возврат клиента."],
+        ["Работа с телефона", "Сценарии рассчитаны на мобильное приложение: сделка и задача создаются на месте."]
+      ],
+      steps: ["Пять воронок: запись, ремонт, мойка/детейлинг, запчасти, плановое ТО", "Бронирование постов и подъёмников", "Роботы создают задачи, дела и уведомления", "Параметры автомобиля и дата следующего ТО в CRM", "Контроль выдачи и оплаты"],
+      roles: [["Приёмщик", "записывает клиента"], ["Механик", "выполняет работы"], ["Закупщик", "ведёт запчасти"], ["Руководитель", "контролирует качество"]],
+      req: "Облачный портал, администратор и подписка Маркетплейса. Импорт отраслевых настроек может удалить существующие лиды и сделки."
+    },
+    "s18-sawmill": {
+      kicker: "Отраслям · деревообработка",
+      title: "Лесопилка",
+      desc: "Заказ на пиломатериалы от обращения до производства, отгрузки и рассмотрения рекламаций.",
+      spheres: ["Лесопилки", "Столярные цеха", "Мебельный щит", "Деревообработка"],
+      scn: [
+        ["Заказ на доску и брус", "Спецификация: порода, объём, сорт, влажность, обработка, раскрой."],
+        ["Передача в цех", "Задания по участкам: сырьё, раскрой, сушка, обработка, ОТК."],
+        ["Выпуск продукции", "Партии, материалы и место хранения."],
+        ["Отгрузка", "Транспорт, водитель, маршрут, даты и документы."],
+        ["Рекламация", "Причина, файлы и принятое решение по браку или недовозу."],
+        ["Низкая автоматизация", "Отрасль с низкой автоматизацией и ростом производства; решение для холодных продаж."]
+      ],
+      steps: ["Лид → сделка «Заказы» со спецификацией", "Робот создаёт производственный заказ", "Мастер распределяет задания по участкам", "БП переводит сделку в «Произведено»", "Отгрузка переводит сделку в «Отгружен»", "Рекламации связываются со сделкой"],
+      roles: [["Менеджер", "ведёт заказ и сделку"], ["Технолог/мастер", "распределяет задания"], ["Логист", "ведёт отгрузку"], ["ОТК", "контролирует качество"]],
+      req: "Облачный тариф «Профессиональный» или «Энтерпрайз» и подписка Маркетплейса."
+    }
+  };
+
+  var modal = document.getElementById('detailModal');
+  var elK = document.getElementById('dmKicker');
+  var elT = document.getElementById('dmTitle');
+  var elD = document.getElementById('dmDesc');
+  var elS = document.getElementById('dmScn');
+  var elSteps = document.getElementById('dmSteps');
+  var elRoles = document.getElementById('dmRoles');
+  var elReq = document.getElementById('dmReq');
+  var closeBtn = document.getElementById('dmClose');
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function openDetail(id){
+    var d = DETAILS[id];
+    if (!d) return;
+    elK.textContent = d.kicker;
+    elT.textContent = d.title;
+    elD.textContent = d.desc;
+    elS.innerHTML = d.scn.map(function(x){ return '<div class="scn-item"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'; }).join('');
+    elSteps.innerHTML = d.steps.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('');
+    elRoles.innerHTML = d.roles.map(function(x){ return '<li><b>'+esc(x[0])+'</b> – '+esc(x[1])+'</li>'; }).join('');
+    elReq.textContent = d.req;
+    modal.classList.add('open');
+    window.__detailOpen = true;
+  }
+  function closeDetail(){
+    modal.classList.remove('open');
+    window.__detailOpen = false;
+  }
+
+  closeBtn.addEventListener('click', closeDetail);
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeDetail(); });
+  window.addEventListener('keydown', function(e){ if (e.key === 'Escape' && window.__detailOpen) closeDetail(); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.slide.app'), function(slide){
+    var id = slide.getAttribute('data-slide-id');
+    var d = DETAILS[id];
+    if (!d) return;
+    var text = slide.querySelector('.app-text');
+    var desc = text ? text.querySelector('.desc') : null;
+    if (desc && d.spheres && d.spheres.length){
+      var sp = document.createElement('div');
+      sp.className = 'spheres';
+      sp.innerHTML = d.spheres.map(function(x){ return '<span>'+esc(x)+'</span>'; }).join('');
+      desc.parentNode.insertBefore(sp, desc.nextSibling);
+    }
+    var bar = slide.querySelector('.shot-bar');
+    if (bar){
+      var hint = bar.querySelector('.shint');
+      if (hint) hint.style.display = 'none';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'detail-btn';
+      btn.innerHTML = 'Сценарии и детали →';
+      btn.addEventListener('click', function(e){ e.stopPropagation(); openDetail(id); });
+      bar.appendChild(btn);
+    }
+  });
+})();
+</script>
+</body>
+</html>
